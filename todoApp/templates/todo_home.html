@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <!-- https://cdnjs.com/libraries/twitter-bootstrap/5.0.0-beta1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/css/bootstrap.min.css"
+    />
+
+    <!-- Icons: https://getbootstrap.com/docs/5.0/extend/icons/ -->
+    <!-- https://cdnjs.com/libraries/font-awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+    />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Hello, world!</title>
+  </head>
+  <body class="vw-100 vh-100 align-items-center">
+    <ul class="nav">
+      <li class="nav-item">
+        <a class="nav-link active" aria-current="page" href="{% url 'home_view' %}">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'create_view' %}">todolist</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_view' %}">logout</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
+      </li>
+    </ul>
+    {% if messages %}
+    {% for i in messages %}
+    <div class="alert alert-succes alert-dismissible fade show" role="alert">
+      <strong>{{i}}</strong> 
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    {% endfor %}
+
+    {% endif %}
+    <h1 class="text-center">Welcome <span class="badge bg-info">{{request.user.username}}</span></h1>
+    <div class="">
+      <table class="table table-bordered table-dark table-hover table-striped">
+        <tr>
+          <th>TITLE</th>
+          <th>DESCRIPTION</th>
+          <th>CREATED_DATE</th><th>DUE_DATE</th><th>STATUS</th><th></th>
+        </tr>
+        {% for i in todos %}
+        <tr>
+          <td>{{i.title}}</td>
+          <td>{{i.description}}</td>
+          <td>{{i.created_date}}</td>
+          <td>{{i.due_date}}</td>
+          <td>{{i.status}}</td>
+          <td><a  href="{% url 'delete_view' i.id %}"><i class="fa-solid fa-trash" style="color: #fd450d;"></i></a>&nbsp;
+          <a href="{% url 'update_view' i.id %}"><i class="fa-solid fa-pen-to-square" style="color: #63E6BE;"></i></a></td>
+        
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+   
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+
+    <!-- https://cdnjs.com/libraries/popper.js/2.5.4 -->
+    <!-- <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.5.4/umd/popper.min.js"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.0.0-beta1/js/bootstrap.min.js"
+    ></script> -->
+
+    <!-- More: https://getbootstrap.com/docs/5.0/getting-started/introduction/ -->
+  </body>
+</html>
